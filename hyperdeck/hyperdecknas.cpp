@@ -5,3 +5,8 @@ HyperdeckNAS::HyperdeckNAS(QObject *parent) : BMHyperdeck::NASHyperdeckApi{paren
 {
 
 }
+
+bool HyperdeckNAS::onPropertyChange(QString property, QJsonValue value)
+{
+    return false;
+}
