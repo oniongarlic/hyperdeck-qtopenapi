@@ -146,6 +146,20 @@ ApplicationWindow {
             id: hdNas
         }
 
+        HyperdeckMedia {
+            id: hdm
+
+            onActiveChanged: {
+                console.debug("MEDIA", getActiveDevice(), getActiveWorkingset())
+            }
+
+            onWorkingsetChanged: {
+                let ws=getWorkingset(getActiveWorkingset());
+
+                console.debug(ws.remainingRecordTime)
+            }
+        }
+
         HyperdeckTimeline {
             id: hdt
 
@@ -153,10 +167,6 @@ ApplicationWindow {
                 console.debug(getFormat())
             }
 
-        }
-
-        HyperdeckMedia {
-            id: hdm
         }
 
     }
