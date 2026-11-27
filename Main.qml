@@ -362,13 +362,20 @@ ApplicationWindow {
                 text: "Get Zoom"
                 onClicked: cla.lensZoomGet()
             }
-            Slider {
-                from: 0
-                to: 1
-                live: false
-                stepSize: 0.05
-                wheelEnabled: true
-                onValueChanged: cla.setZoom(value)
+
+            RowLayout {
+                Slider {
+                    id: zoomSlider
+                    from: 0
+                    to: 1
+                    live: false
+                    stepSize: 0.02
+                    wheelEnabled: true
+                    onValueChanged: cla.setZoom(value)
+                }
+                Label {
+                    text: Math.round(zoomSlider.value*100)
+                }
             }
 
             RowLayout {
