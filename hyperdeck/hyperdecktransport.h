@@ -28,6 +28,9 @@ public:
     Q_INVOKABLE QTime getTimelineTime() const { return m_timeline; }
     Q_INVOKABLE QTime getDisplayTime() const { return m_display; }
 
+    Q_INVOKABLE void setPreview();
+    Q_INVOKABLE void setOutput();
+
     bool playing() const;
 
     bool recording() const;
@@ -43,9 +46,13 @@ signals:
 
     void stoppedChanged();
 
+    void statusChanged(QString status);
+
 protected:
     QTime m_display;
     QTime m_timeline;
+
+    QString m_status;
 
     bool m_playing=false;
     bool m_stopped=true;

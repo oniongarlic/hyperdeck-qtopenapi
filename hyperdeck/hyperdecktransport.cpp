@@ -13,8 +13,8 @@ bool HyperdeckTransport::onPropertyChange(QString property, QJsonValue value)
     if (property=="/transports/0") {
         auto m=o.value("mode").toString();
 
-        // InputPreview, InputRecord
-        // emit ...
+        // InputPreview, InputRecord, Output
+        emit statusChanged(m);
 
         return true;
     }
@@ -96,6 +96,20 @@ void HyperdeckTransport::record()
 void HyperdeckTransport::stop()
 {
     transports0StopPost();
+}
+
+void HyperdeckTransport::setPreview()
+{
+    BMHyperdeck::_transports_0_put_request t;
+    t.setMode("InputPreview");
+    transports0Put();
+}
+
+void HyperdeckTransport::setOutput()
+{
+    BMHyperdeck::_transports_0_put_request t;
+    t.setMode("Output");
+    transports0Put();
 }
 
 bool HyperdeckTransport::playing() const
