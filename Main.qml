@@ -318,34 +318,57 @@ ApplicationWindow {
         spacing: 16
 
         ColumnLayout {
+            Layout.alignment: Qt.AlignTop
             spacing: 8
-
             Label {
                 text: "Camera"
             }
-            Button {
-                text: "Connect..."
-                enabled: !caa.connected
-                onClicked: caa.open();
-            }
-            Button {
-                text: "Close"
-                enabled: caa.connected
-                onClicked: caa.close();
+            RowLayout {
+                Button {
+                    text: "Connect..."
+                    enabled: !caa.connected
+                    onClicked: caa.open();
+                }
+                Button {
+                    text: "Close"
+                    enabled: caa.connected
+                    onClicked: caa.close();
+                }
             }
 
-            Button {
-                text: "AutoFocus"
-                onClicked: cla.lensFocusDoAutoFocusPut();
+            RowLayout {
+
+                Button {
+                    text: "AutoFocus"
+                    onClicked: cla.lensFocusDoAutoFocusPut();
+                }
+                Button {
+                    text: "Get Focus"
+                    onClicked: cla.lensFocusGet();
+                }
+
             }
-            Button {
-                text: "Get Focus"
-                onClicked: cla.lensFocusGet();
+
+            Slider {
+                from: 0
+                to: 1
+                live: false
+                stepSize: 0.05
+                wheelEnabled: true
+                onValueChanged: cla.setFocus(value)
             }
 
             Button {
                 text: "Get Zoom"
                 onClicked: cla.lensZoomGet()
+            }
+            Slider {
+                from: 0
+                to: 1
+                live: false
+                stepSize: 0.05
+                wheelEnabled: true
+                onValueChanged: cla.setZoom(value)
             }
 
             RowLayout {
@@ -368,6 +391,14 @@ ApplicationWindow {
                 text: "Get Iris"
                 onClicked: cla.lensIrisGet()
             }
+            Slider {
+                from: 0
+                to: 1
+                live: false
+                stepSize: 0.05
+                wheelEnabled: true
+                onValueChanged: cla.setIris(value)
+            }
             Button {
                 text: "Get ISO"
                 onClicked: cva.videoIsoGet()
@@ -387,49 +418,45 @@ ApplicationWindow {
                     onClicked: cva.setIso(500)
                 }
             }
+            RowLayout {
+                Slider {
+                    id: gainSlider
+                    from: -4
+                    to: 8
+                    live: false
+                    stepSize: 1
+                    wheelEnabled: true
+                    onValueChanged: cva.setGain(value)
+                }
+                Label {
+                    text: gainSlider.value
+                }
+            }
 
             Button {
                 text: "Record"
                 onClicked: cta.transports0RecordPut()
             }
 
-            Slider {
-                from: 0
-                to: 1
-                live: false
-                stepSize: 0.05
-                wheelEnabled: true
-                onValueChanged: cla.setZoom(value)
-            }
-
-            Slider {
-                from: 0
-                to: 1
-                live: false
-                stepSize: 0.05
-                wheelEnabled: true
-                onValueChanged: cla.setFocus(value)
-            }
-
-            Slider {
-                from: 0
-                to: 1
-                live: false
-                stepSize: 0.05
-                wheelEnabled: true
-                onValueChanged: cla.setIris(value)
-            }
         }
 
         ColumnLayout {
+            Layout.alignment: Qt.AlignTop
             spacing: 8
-
             Label {
                 text: "Webpresenter"
             }
-            Button {
-                text: "Connect..."
-                onClicked: wpa.open();
+            RowLayout {
+                Button {
+                    text: "Connect..."
+                    enabled: !wpa.connected
+                    onClicked: wpa.open();
+                }
+                Button {
+                    text: "Close"
+                    enabled: wpa.connected
+                    onClicked: wpa.close()
+                }
             }
 
             Button {
@@ -445,51 +472,74 @@ ApplicationWindow {
                 text: "Platforms"
                 onClicked: wpls.livestreamsPlatformsGet()
             }
-            Button {
-                text: "Start"
-                onClicked: wpls.livestreams0StartPut()
-            }
-            Button {
-                text: "Stop"
-                onClicked: wpls.livestreams0StopPut()
+            RowLayout {
+                Button {
+                    text: "Start"
+                    onClicked: wpls.livestreams0StartPut()
+                }
+                Button {
+                    text: "Stop"
+                    onClicked: wpls.livestreams0StopPut()
+                }
             }
         }
 
         ColumnLayout {
+            Layout.alignment: Qt.AlignTop
             spacing: 8
             Label {
                 text: "Hyperdeck"
             }
-            Button {
-                text: "Connect..."
-                enabled: !hdd.connected
-                onClicked: hdd.open();
+            RowLayout {
+                Button {
+                    text: "Connect..."
+                    enabled: !hdd.connected
+                    onClicked: hdd.open();
+                }
+                Button {
+                    text: "Close"
+                    enabled: hdd.connected
+                    onClicked: hdd.close()
+                }
             }
-            Button {
-                text: "Close"
-                enabled: hdd.connected
-                onClicked: hdd.close()
+            RowLayout {
+                Button {
+                    text: "Preview"
+                    enabled: !hdTransport.playing
+                    onClicked: {
+                        hdTransport.setPreview()
+                    }
+                }
+                Button {
+                    text: "Output"
+                    enabled: !hdTransport.playing
+                    onClicked: {
+                        hdTransport.setOutput();
+                    }
+                }
             }
 
-            Button {
-                text: "Play"
-                enabled: !hdTransport.playing
-                onClicked: {
-                    hdTransport.play();
+            RowLayout {
+                Button {
+                    text: "Play"
+                    enabled: !hdTransport.playing
+                    onClicked: {
+                        hdTransport.play();
+                    }
                 }
-            }
-            Button {
-                text: "Record"
-                enabled: !hdTransport.recording
-                onClicked: {
-                    hdTransport.record();
+                Button {
+                    text: "Record"
+                    enabled: !hdTransport.recording
+                    onClicked: {
+                        hdTransport.record();
+                    }
                 }
-            }
-            Button {
-                text: "Stop"
-                enabled: !hdTransport.stopped
-                onClicked: {
-                    hdTransport.stop()
+                Button {
+                    text: "Stop"
+                    enabled: !hdTransport.stopped
+                    onClicked: {
+                        hdTransport.stop()
+                    }
                 }
             }
 
