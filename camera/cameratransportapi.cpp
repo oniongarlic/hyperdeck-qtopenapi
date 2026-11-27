@@ -6,6 +6,21 @@ CameraTransportApi::CameraTransportApi(QObject *parent)
 
 }
 
+void CameraTransportApi::record()
+{
+    transports0RecordPut();
+}
+
+void CameraTransportApi::play()
+{
+    transports0PlayPut();
+}
+
+void CameraTransportApi::stop()
+{
+    transports0StopPut();
+}
+
 void CameraTransportApi::setTimecode(long tc)
 {
     m_timecode=tc;

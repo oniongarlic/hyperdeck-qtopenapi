@@ -18,6 +18,10 @@ public:
 
     Q_INVOKABLE long getTimecode() const { return m_timecode; }
 
+    Q_INVOKABLE void record();
+    Q_INVOKABLE void play();
+    Q_INVOKABLE void stop();
+
     bool onPropertyChange(QString property, QJsonValue value);
 
 protected slots:
