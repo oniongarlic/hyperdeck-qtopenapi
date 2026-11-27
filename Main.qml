@@ -421,10 +421,10 @@ ApplicationWindow {
             RowLayout {
                 Slider {
                     id: gainSlider
-                    from: -4
-                    to: 8
+                    from: -6
+                    to: 36
                     live: false
-                    stepSize: 1
+                    stepSize: 2
                     wheelEnabled: true
                     onValueChanged: cva.setGain(value)
                 }
@@ -433,9 +433,22 @@ ApplicationWindow {
                 }
             }
 
-            Button {
-                text: "Record"
-                onClicked: cta.transports0RecordPut()
+            RowLayout {
+                Button {
+                    text: "Record"
+                    icon.name: "media-record"
+                    onClicked: cta.record()
+                }
+                Button {
+                    text: "Play"
+                    icon.name: "media-playback-start"
+                    onClicked: cta.play()
+                }
+                Button {
+                    text: "Stop"
+                    icon.name: "media-playback-stop"
+                    onClicked: cta.stop()
+                }
             }
 
         }
@@ -475,10 +488,12 @@ ApplicationWindow {
             RowLayout {
                 Button {
                     text: "Start"
+                    icon.name: "media-record"
                     onClicked: wpls.livestreams0StartPut()
                 }
                 Button {
                     text: "Stop"
+                    icon.name: "media-playback-stop"
                     onClicked: wpls.livestreams0StopPut()
                 }
             }
@@ -522,6 +537,7 @@ ApplicationWindow {
             RowLayout {
                 Button {
                     text: "Play"
+                    icon.name: "media-playback-start"
                     enabled: !hdTransport.playing
                     onClicked: {
                         hdTransport.play();
@@ -529,6 +545,7 @@ ApplicationWindow {
                 }
                 Button {
                     text: "Record"
+                    icon.name: "media-record"
                     enabled: !hdTransport.recording
                     onClicked: {
                         hdTransport.record();
@@ -536,6 +553,7 @@ ApplicationWindow {
                 }
                 Button {
                     text: "Stop"
+                    icon.name: "media-playback-stop"
                     enabled: !hdTransport.stopped
                     onClicked: {
                         hdTransport.stop()
