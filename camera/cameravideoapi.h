@@ -25,6 +25,7 @@ public:
     bool onPropertyChange(QString property, QJsonValue value);
 
     Q_INVOKABLE void setIso(uint iso);
+    Q_INVOKABLE void setGain(int gain);
 
     Q_INVOKABLE uint getISO() const { return m_iso; }
     Q_INVOKABLE int getGain() const { return m_gain; }

@@ -13,6 +13,13 @@ void CameraVideoApi::setIso(uint iso)
     videoIsoPut(req);
 }
 
+void CameraVideoApi::setGain(int gain)
+{
+    BMCamera::_video_gain_put_request g;
+    g.setGain(gain);
+    videoGainPut(g);
+}
+
 bool CameraVideoApi::onPropertyChange(QString property, QJsonValue value)
 {
     auto o=value.toObject();
